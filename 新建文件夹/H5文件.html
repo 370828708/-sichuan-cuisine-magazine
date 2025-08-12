@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>川味江湖 - 四川美食文化电子杂志</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sichuan-red': '#C41E3A',
+                        'sichuan-gold': '#D4AF37',
+                        'sichuan-black': '#1C1C1C',
+                        'sichuan-white': '#FFF8E7',
+                    },
+                    fontFamily: {
+                        'song': ['"Noto Serif SC"', 'serif'],
+                        'hei': ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+            .text-shadow-lg {
+                text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+            .magazine-page {
+                transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1.000);
+                transform-origin: center left;
+            }
+            .magazine-page.flipped {
+                transform: rotateY(-180deg);
+            }
+            .page-content {
+                backface-visibility: hidden;
+            }
+            .page-back {
+                transform: rotateY(180deg);
+                backface-visibility: hidden;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-sichuan-black text-sichuan-white overflow-x-hidden">
+    <!-- 杂志容器 -->
+    <div id="magazine" class="relative w-full h-screen flex items-center justify-center perspective-1000 overflow-hidden">
+        <!-- 封面页 -->
+        <div class="magazine-page absolute w-full h-full flex" data-page="cover">
+            <div class="page-content absolute w-full h-full bg-cover bg-center" style="background-image: url('https://picsum.photos/id/292/1200/800')">
+                <div class="absolute inset-0 bg-sichuan-black/50 flex flex-col items-center justify-center p-8">
+                    <h1 class="text-[clamp(2.5rem,8vw,5rem)] font-song font-bold text-sichuan-red text-shadow-lg text-center mb-4">川味江湖</h1>
+                    <p class="text-[clamp(1rem,3vw,1.5rem)] font-hei text-sichuan-white text-shadow text-center mb-8">探索四川美食的麻辣鲜香</p>
+                    <div class="animate-bounce mt-12">
+                        <i class="fa fa-angle-down text-4xl text-sichuan-gold"></i>
+                    </div>
+                    <div class="absolute bottom-8 right-8 flex items-center">
+                        <span class="mr-2 font-hei">翻开杂志</span>
+                        <i class="fa fa-arrow-right text-sichuan-gold"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 目录页 -->
+        <div class="magazine-page absolute w-full h-full flex translate-x-full" data-page="toc">
+            <div class="page-content absolute w-full h-full bg-sichuan-white text-sichuan-black p-8 md:p-16">
+                <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-song font-bold text-sichuan-red mb-12 border-b-2 border-sichuan-gold pb-4">目录</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="toc-item group cursor-pointer" data-target="intro">
+                        <div class="flex items-center">
+                            <span class="text-4xl font-song text-sichuan-red mr-4 group-hover:translate-x-2 transition-transform">01</span>
+                            <h3 class="text-xl md:text-2xl font-hei font-semibold group-hover:text-sichuan-red transition-colors">四川美食的历史渊源</h3>
+                        </div>
+                        <p class="ml-12 mt-2 text-gray-600">探寻川菜千年发展历程</p>
+                    </div>
+                    
+                    <div class="toc-item group cursor-pointer" data-target="flavors">
+                        <div class="flex items-center">
+                            <span class="text-4xl font-song text-sichuan-red mr-4 group-hover:translate-x-2 transition-transform">02</span>
+                            <h3 class="text-xl md:text-2xl font-hei font-semibold group-hover:text-sichuan-red transition-colors">五味调和，一菜一格</h3>
+                        </div>
+                        <p class="ml-12 mt-2 text-gray-600">解析川菜独特的调味艺术</p>
+                    </div>
+                    
+                    <div class="toc-item group cursor-pointer" data-target="dishes">
+                        <div class="flex items-center">
+                            <span class="text-4xl font-song text-sichuan-red mr-4 group-hover:translate-x-2 transition-transform">03</span>
+                            <h3 class="text-xl md:text-2xl font-hei font-semibold group-hover:text-sichuan-red transition-colors">经典名菜传奇</h3>
+                        </div>
+                        <p class="ml-12 mt-2 text-gray-600">麻婆豆腐、宫保鸡丁背后的故事</p>
+                    </div>
+                    
+                    <div class="toc-item group cursor-pointer" data-target="street">
+                        <div class="flex items-center">
+                            <span class="text-4xl font-song text-sichuan-red mr-4 group-hover:translate-x-2 transition-transform">04</span>
+                            <h3 class="text-xl md:text-2xl font-hei font-semibold group-hover:text-sichuan-red transition-colors">街头巷尾的美味</h3>
+                        </div>
+                        <p class="ml-12 mt-2 text-gray-600">成都小吃的烟火气</p>
+                    </div>
+                    
+                    <div class="toc-item group cursor-pointer" data-target="cooking">
+                        <div class="flex items-center">
+                            <span class="text-4xl font-song text-sichuan-red mr-4 group-hover:translate-x-2 transition-transform">05</span>
+                            <h3 class="text-xl md:text-2xl font-hei font-semibold group-hover:text-sichuan-red transition-colors">川菜烹饪技艺</h3>
+                        </div>
+                        <p class="ml-12 mt-2 text-gray-600">火候与刀工的精妙结合</p>
+                    </div>
+                    
+                    <div class="toc-item group cursor-pointer" data-target="interaction">
+                        <div class="flex items-center">
+                            <span class="text-4xl font-song text-sichuan-red mr-4 group-hover:translate-x-2 transition-transform">06</span>
+                            <h3 class="text-xl md:text-2xl font-hei font-semibold group-hover:text-sichuan-red transition-colors">互动体验</h3>
+                        </div>
+                        <p class="ml-12 mt-2 text-gray-600">调配属于你的川菜风味</p>
+                    </div>
+                </div>
+                
+                <div class="absolute top-8 left-8 cursor-pointer back-button">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    <span>返回</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 四川美食的历史渊源 -->
+        <div class="magazine-page absolute w-full h-full flex translate-x-full" data-page="intro">
+            <div class="page-content absolute w-full h-full bg-sichuan-white text-sichuan-black p-8 md:p-16">
+                <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-song font-bold text-sichuan-red mb-8 border-b-2 border-sichuan-gold pb-4">四川美食的历史渊源</h2>
+                
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="md:w-1/2">
+                        <p class="text-lg mb-6 leading-relaxed">川菜历史悠久，源远流长，早在春秋时期就已具雏形。据《华阳国志》记载，巴蜀之地"尚滋味"、"好辛香"，可见川菜重味的特点由来已久。</p>
+                        
+                        <p class="text-lg mb-6 leading-relaxed">唐宋时期，川菜已发展成熟，成为当时的重要菜系之一。明清时期，川菜进一步吸收南北各地烹饪技艺，形成了独具特色的菜系风格。</p>
+                        
+                        <p class="text-lg mb-6 leading-relaxed">清末民初，川菜进入鼎盛时期，形成了"一菜一格，百菜百味"的鲜明特色，与鲁菜、粤菜、苏菜并称为中国四大菜系。</p>
+                        
+                        <div class="mt-8 p-4 bg-sichuan-red/10 border-l-4 border-sichuan-red">
+                            <p class="italic">"食在中国，味在四川"，四川美食以其丰富的口味和独特的烹饪技艺，征服了无数食客的味蕾。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 space-y-6">
+                        <div class="relative overflow-hidden rounded-lg shadow-lg transform hover:scale-[1.02] transition-transform">
+                            <img src="https://picsum.photos/id/431/600/400" alt="四川传统美食场景" class="w-full h-auto">
+                            <div class="absolute bottom-0 left-0 right-0 bg-sichuan-black/70 p-3">
+                                <p class="text-sichuan-white text-sm">传统川菜厨房场景</p>
+                            </div>
+                        </div>
+                        
+                        <div class="relative overflow-hidden rounded-lg shadow-lg transform hover:scale-[1.02] transition-transform">
+                            <img src="https://picsum.photos/id/225/600/400" alt="四川美食街景" class="w-full h-auto">
+                            <div class="absolute bottom-0 left-0 right-0 bg-sichuan-black/70 p-3">
+                                <p class="text-sichuan-white text-sm">成都锦里美食街</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="absolute top-8 left-8 cursor-pointer back-button">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    <span>返回目录</span>
+                </div>
+                
+                <div class="absolute top-8 right-8 cursor-pointer next-button" data-next="flavors">
+                    <span>下一页</span>
+                    <i class="fa fa-arrow-right ml-2"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 五味调和，一菜一格 -->
+        <div class="magazine-page absolute w-full h-full flex translate-x-full" data-page="flavors">
+            <div class="page-content absolute w-full h-full bg-sichuan-white text-sichuan-black p-8 md:p-16">
+                <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-song font-bold text-sichuan-red mb-8 border-b-2 border-sichuan-gold pb-4">五味调和，一菜一格</h2>
+                
+                <p class="text-lg mb-8 leading-relaxed">川菜以"一菜一格，百菜百味"著称，其调味艺术堪称中国烹饪之冠。川菜调味并非一味求辣，而是讲究五味调和，层次丰富。</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <!-- 麻辣 -->
+                    <div class="flavor-card bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-t-4 border-sichuan-red">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-fire text-4xl text-sichuan-red"></i>
+                            <h3 class="text-xl font-bold mt-2">麻辣</h3>
+                        </div>
+                        <p>川菜最具代表性的味型，麻与辣的完美结合，以花椒和辣椒为主要调料，刺激味蕾，开胃提神。代表菜有麻婆豆腐、火锅等。</p>
+                    </div>
+                    
+                    <!-- 鱼香 -->
+                    <div class="flavor-card bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-t-4 border-yellow-500">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-lemon-o text-4xl text-yellow-500"></i>
+                            <h3 class="text-xl font-bold mt-2">鱼香</h3>
+                        </div>
+                        <p>虽名鱼香却无鱼，以泡辣椒、姜蒜等调料调配出类似鱼肉的鲜美滋味，酸甜辣咸鲜平衡和谐，代表菜有鱼香肉丝。</p>
+                    </div>
+                    
+                    <!-- 宫保 -->
+                    <div class="flavor-card bg-gradient-to-br from-orange-50 to-orange-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-t-4 border-orange-500">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-star text-4xl text-orange-500"></i>
+                            <h3 class="text-xl font-bold mt-2">宫保</h3>
+                        </div>
+                        <p>由清代官员丁宝桢创制，以干辣椒、花生米、葱段等搭配，口感丰富，鲜香带辣，微带甜酸，代表菜有宫保鸡丁。</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- 糖醋 -->
+                    <div class="flavor-card bg-gradient-to-br from-pink-50 to-pink-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-t-4 border-pink-500">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-heart text-4xl text-pink-500"></i>
+                            <h3 class="text-xl font-bold mt-2">糖醋</h3>
+                        </div>
+                        <p>以糖和醋为主要调料，酸甜可口，开胃解腻，川菜中的糖醋味型更注重酸甜平衡，不过分甜腻，代表菜有糖醋排骨。</p>
+                    </div>
+                    
+                    <!-- 椒麻 -->
+                    <div class="flavor-card bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-t-4 border-green-500">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-leaf text-4xl text-green-500"></i>
+                            <h3 class="text-xl font-bold mt-2">椒麻</h3>
+                        </div>
+                        <p>以花椒为主要调料，突出麻香风味，配以葱香，清爽可口，多用于凉拌菜，代表菜有椒麻鸡。</p>
+                    </div>
+                    
+                    <!-- 怪味 -->
+                    <div class="flavor-card bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow border-t-4 border-purple-500">
+                        <div class="text-center mb-4">
+                            <i class="fa fa-magic text-4xl text-purple-500"></i>
+                            <h3 class="text-xl font-bold mt-2">怪味</h3>
+                        </div>
+                        <p>集麻、辣、甜、咸、鲜、香、酸于一体，诸味平衡而不冲突，口感丰富独特，代表菜有怪味鸡、怪味花生。</p>
+                    </div>
+                </div>
+                
+                <div class="absolute top-8 left-8 cursor-pointer back-button" data-back="intro">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    <span>上一页</span>
+                </div>
+                
+                <div class="absolute top-8 right-8 cursor-pointer next-button" data-next="dishes">
+                    <span>下一页</span>
+                    <i class="fa fa-arrow-right ml-2"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 经典名菜传奇 -->
+        <div class="magazine-page absolute w-full h-full flex translate-x-full" data-page="dishes">
+            <div class="page-content absolute w-full h-full bg-sichuan-white text-sichuan-black p-8 md:p-16">
+                <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-song font-bold text-sichuan-red mb-8 border-b-2 border-sichuan-gold pb-4">经典名菜传奇</h2>
+                
+                <div class="space-y-12">
+                    <!-- 麻婆豆腐 -->
+                    <div class="dish-item">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="md:w-1/2">
+                                <h3 class="text-2xl font-bold mb-4 text-sichuan-red">麻婆豆腐</h3>
+                                <p class="mb-4 leading-relaxed">麻婆豆腐是四川成都名菜，由陈麻婆于清代同治年间创制。其特点是麻、辣、烫、香、酥、嫩、鲜，口感丰富，风味独特。</p>
+                                
+                                <div class="mt-6">
+                                    <h4 class="font-bold mb-2">传奇故事：</h4>
+                                    <p class="italic border-l-4 border-sichuan-gold pl-4">相传陈麻婆是成都万福桥边一家小饭店的老板娘，因其脸上有麻子，人称"陈麻婆"。她制作的豆腐麻辣鲜香，深受食客喜爱，尤其受到脚夫们的欢迎。久而久之，这道菜便被称为"麻婆豆腐"，流传至今。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="md:w-1/2 relative group">
+                                <img src="https://picsum.photos/id/292/600/400" alt="麻婆豆腐" class="w-full h-auto rounded-lg shadow-lg">
+                                <div class="absolute inset-0 bg-sichuan-black/60 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="dish-detail-btn bg-sichuan-red text-white px-6 py-3 rounded-full transform scale-90 group-hover:scale-100 transition-transform" data-dish="mapo">
+                                        查看制作过程
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 宫保鸡丁 -->
+                    <div class="dish-item">
+                        <div class="flex flex-col md:flex-row gap-8">
+                            <div class="md:w-1/2 relative group">
+                                <img src="https://picsum.photos/id/488/600/400" alt="宫保鸡丁" class="w-full h-auto rounded-lg shadow-lg">
+                                <div class="absolute inset-0 bg-sichuan-black/60 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                                    <button class="dish-detail-btn bg-sichuan-red text-white px-6 py-3 rounded-full transform scale-90 group-hover:scale-100 transition-transform" data-dish="gongbao">
+                                        查看制作过程
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="md:w-1/2">
+                                <h3 class="text-2xl font-bold mb-4 text-sichuan-red">宫保鸡丁</h3>
+                                <p class="mb-4 leading-relaxed">宫保鸡丁是川菜中最具代表性的菜肴之一，由鸡肉、花生米、干辣椒等食材烹制而成，口感鲜嫩，酸甜微辣，香气扑鼻。</p>
+                                
+                                <div class="mt-6">
+                                    <h4 class="font-bold mb-2">传奇故事：</h4>
+                                    <p class="italic border-l-4 border-sichuan-gold pl-4">宫保鸡丁得名于清代四川总督丁宝桢，他曾任太子少保，人称"丁宫保"。丁宝桢喜爱烹饪，常以花生米、鸡肉等食材制作菜肴，这道菜便是他的最爱之一。后来这道菜流传开来，被称为"宫保鸡丁"。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="absolute top-8 left-8 cursor-pointer back-button" data-back="flavors">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    <span>上一页</span>
+                </div>
+                
+                <div class="absolute top-8 right-8 cursor-pointer next-button" data-next="street">
+                    <span>下一页</span>
+                    <i class="fa fa-arrow-right ml-2"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 街头巷尾的美味 -->
+        <div class="magazine-page absolute w-full h-full flex translate-x-full" data-page="street">
+            <div class="page-content absolute w-full h-full bg-sichuan-white text-sichuan-black p-8 md:p-16">
+                <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-song font-bold text-sichuan-red mb-8 border-b-2 border-sichuan-gold pb-4">街头巷尾的美味</h2>
+                
+                <p class="text-lg mb-8 leading-relaxed">除了名菜大菜，四川的街头小吃同样令人垂涎欲滴。成都、重庆等地的街头巷尾，藏着无数让人回味无穷的美味。</p>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 夫妻肺片 -->
+                    <div class="street-food bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://picsum.photos/id/429/600/400" alt="夫妻肺片" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold mb-2 text-sichuan-red">夫妻肺片</h3>
+                            <p class="text-gray-700 mb-4">由郭氏夫妇创制，以牛头皮、牛心、牛舌等卤制后切片，配以红油、花椒等调料，鲜香麻辣，口感丰富。</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>成都锦里、宽窄巷子</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 担担面 -->
+                    <div class="street-food bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://picsum.photos/id/225/600/400" alt="担担面" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold mb-2 text-sichuan-red">担担面</h3>
+                            <p class="text-gray-700 mb-4">因早年由挑夫在街头售卖而得名，面条细滑，配以肉末、芽菜、芝麻酱等调料，咸鲜微辣，香气扑鼻。</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>成都街头巷尾皆可寻</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 龙抄手 -->
+                    <div class="street-food bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://picsum.photos/id/365/600/400" alt="龙抄手" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold mb-2 text-sichuan-red">龙抄手</h3>
+                            <p class="text-gray-700 mb-4">四川著名的小吃，其实就是馄饨，皮薄馅嫩，汤鲜味美，有红油和清汤等多种口味。</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>成都春熙路附近</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 钟水饺 -->
+                    <div class="street-food bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://picsum.photos/id/292/600/400" alt="钟水饺" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold mb-2 text-sichuan-red">钟水饺</h3>
+                            <p class="text-gray-700 mb-4">始于清末的成都名小吃，水饺皮薄馅嫩，配以特制红油调料，咸鲜微甜，香辣可口。</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>成都总府路</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 赖汤圆 -->
+                    <div class="street-food bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://picsum.photos/id/431/600/400" alt="赖汤圆" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold mb-2 text-sichuan-red">赖汤圆</h3>
+                            <p class="text-gray-700 mb-4">成都著名小吃，始于1894年，以糯米粉制皮，多种馅料，香甜软糯，口感细腻。</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>成都青羊宫附近</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 三大炮 -->
+                    <div class="street-food bg-white rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-shadow group">
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="https://picsum.photos/id/488/600/400" alt="三大炮" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-xl font-bold mb-2 text-sichuan-red">三大炮</h3>
+                            <p class="text-gray-700 mb-4">成都传统小吃，由糯米制成，制作时会发出三声类似炮响的声音，故名"三大炮"，香甜软糯。</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fa fa-map-marker mr-1"></i>
+                                <span>成都锦里古街</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="absolute top-8 left-8 cursor-pointer back-button" data-back="dishes">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    <span>上一页</span>
+                </div>
+                
+                <div class="absolute top-8 right-8 cursor-pointer next-button" data-next="cooking">
+                    <span>下一页</span>
+                    <i class="fa fa-arrow-right ml-2"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 川菜烹饪技艺 -->
+        <div class="magazine-page absolute w-full h-full flex translate-x-full" data-page="cooking">
+            <div class="page-content absolute w-full h-full bg-sichuan-white text-sichuan-black p-8 md:p-16">
+                <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-song font-bold text-sichuan-red mb-8 border-b-2 border-sichuan-gold pb-4">川菜烹饪技艺</h2>
+                
+                <div class="flex flex-col md:flex-row gap-10">
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-6 text-sichuan-red">刀工技艺</h3>
+                        
+                        <p class="mb-6 leading-relaxed">川菜刀工精细，讲究"片薄如纸、切丝如发、剞花如荔"，不同的食材有不同的切法，既美观又便于入味。</p>
+                        
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-start">
+                                <div class="bg-sichuan-red text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0 mt-1">1</div>
+                                <div>
+                                    <h4 class="font-bold">切片</h4>
+                                    <p>将原料切成薄片，如肝片、腰片等，要求厚薄均匀，大小一致。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-sichuan-red text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0 mt-1">2</div>
+                                <div>
+                                    <h4 class="font-bold">切丝</h4>
+                                    <p>将原料切成细丝，如肉丝、鸡丝等，要求粗细均匀，长短一致。</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-sichuan-red text-white rounded-full w-8 h-8 flex items-center justify-center mr-4 flex-shrink-0 mt-1">3</div>
+                                <div>
+                                    <h4 class="font-bold">剞花</h4>
+                                    <p>在原料表面剞出各种花纹，如菊花形、荔枝形等，既美观又便于入味。</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative rounded-lg overflow-hidden shadow-lg">
+                            <img src="https://picsum.photos/id/365/600/400" alt="川菜刀工展示" class="w-full h-auto">
+                            <div class="absolute bottom-0 left-0 right-0 bg-sichuan-black/70 p-3">
+                                <p class="text-sichuan-white text-sm">精湛的川菜刀工展示</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2">
+                        <h3 class="text-2xl font-bold mb-6 text-sichuan-red">火候掌握</h3>
+                        
+                        <p class="mb-6 leading-relaxed">川菜讲究火候的精准控制，不同的菜肴需要不同的火候，以达到最佳的口感和风味。</p>
+                        
+                        <div class="space-y-6 mb-8">
+                            <div class="cooking-method bg-gray-50 p-5 rounded-lg border-l-4 border-sichuan-red hover:shadow-md transition-shadow">
+                                <h4 class="font-bold text-lg mb-2">炒</h4>
+                                <p>川菜中最常用的技法之一，分为生炒、熟炒、滑炒等，火候要求快速高温，以保持食材的鲜嫩。</p>
+                            </div>
+                            
+                            <div class="cooking-method bg-gray-50 p-5 rounded-lg border-l-4 border-sichuan-gold hover:shadow-md transition-shadow">
+                                <h4 class="font-bold text-lg mb-2">烧</h4>
+                                <p>先炒后炖，火力由大到小，使食材入味透彻，汤汁浓稠，如红烧肉、红烧鱼等。</p>
+                            </div>
+                            
+                            <div class="cooking-method bg-gray-50 p-5 rounded-lg border-l-4 border-green-600 hover:shadow-md transition-shadow">
+                                <h4 class="font-bold text-lg mb-2">蒸</h4>
+                                <p>利用蒸汽使食材成熟，能最大程度保留食材的营养和原味，如清蒸鱼、粉蒸肉等。</p>
+                            </div>
+                            
+                            <div class="cooking-method bg-gray-50 p-5 rounded-lg border-l-4 border-blue-600 hover:shadow-md transition-shadow">
+                                <h4 class="font-bold text-lg mb-2">炸</h4>
+                                <p>将食材放入热油中炸制，火候控制至关重要，能使食材外酥里嫩，如麻圆、炸酥肉等。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="absolute top-8 left-8 cursor-pointer back-button" data-back="street">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    <span>上一页</span>
+                </div>
+                
+                <div class="absolute top-8 right-8 cursor-pointer next-button" data-next="interaction">
+                    <span>下一页</span>
+                    <i class="fa fa-arrow-right ml-2"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 互动体验 -->
+        <div class="magazine-page absolute w-full h-full flex translate-x-full" data-page="interaction">
+            <div class="page-content absolute w-full h-full bg-sichuan-white text-sichuan-black p-8 md:p-16">
+                <h2 class="text-[clamp(1.5rem,4vw,2.5rem)] font-song font-bold text-sichuan-red mb-8 border-b-2 border-sichuan-gold pb-4">互动体验：调配你的川菜风味</h2>
+                
+                <p class="text-lg mb-10 leading-relaxed">川菜的魅力在于其丰富多变的调味，尝试调配属于你自己的川菜风味吧！</p>
+                
+                <div class="flex flex-col lg:flex-row gap-10">
+                    <div class="lg:w-1/2">
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md mb-8">
+                            <h3 class="text-xl font-bold mb-6 text-center">选择你的食材</h3>
+                            
+                            <div class="grid grid-cols-2 gap-4">
+                                <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-sichuan-red mr-3" value="chicken">
+                                    <span>鸡肉</span>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-sichuan-red mr-3" value="beef">
+                                    <span>牛肉</span>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-sichuan-red mr-3" value="pork">
+                                    <span>猪肉</span>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-sichuan-red mr-3" value="tofu">
+                                    <span>豆腐</span>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-sichuan-red mr-3" value="vegetables">
+                                    <span>蔬菜</span>
+                                </label>
+                                
+                                <label class="flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-100 transition-colors">
+                                    <input type="checkbox" class="form-checkbox h-5 w-5 text-sichuan-red mr-3" value="seafood">
+                                    <span>海鲜</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+                            <h3 class="text-xl font-bold mb-6 text-center">调整你的口味</h3>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <label class="font-medium">麻度</label>
+                                        <span id="spicy-degree">50%</span>
+                                    </div>
+                                    <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-500" id="spicy-slider">
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <label class="font-medium">辣度</label>
+                                        <span id="hot-degree">50%</span>
+                                    </div>
+                                    <input type="range" min="0" max="100" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-red-600" id="hot-slider">
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <label class="font-medium">甜度</label>
+                                        <span id="sweet-degree">30%</span>
+                                    </div>
+                                    <input type="range" min="0" max="100" value="30" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-yellow-500" id="sweet-slider">
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <label class="font-medium">咸度</label>
+                                        <span id="salty-degree">40%</span>
+                                    </div>
+                                    <input type="range" min="0" max="100" value="40" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-blue-500" id="salty-slider">
+                                </div>
+                                
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <label class="font-medium">酸度</label>
+                                        <span id="sour-degree">20%</span>
+                                    </div>
+                                    <input type="range" min="0" max="100" value="20" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-green-500" id="sour-slider">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2">
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-md mb-8 h-full">
+                            <h3 class="text-xl font-bold mb-6 text-center">你的专属川菜</h3>
+                            
+                            <div id="dish-result" class="text-center py-8">
+                                <div class="mb-6">
+                                    <img src="https://picsum.photos/id/488/400/300" alt="你的专属川菜" class="w-full max-w-md mx-auto rounded-lg shadow-md">
+                                </div>
+                                
+                                <h4 class="text-xl font-bold mb-3" id="dish-name">麻香鸡肉</h4>
+                                
+                                <div class="flex justify-center space-x-4 mb-6">
+                                    <span class="px-3 py-1 bg-red-100 text-red-800 rounded-full text-sm">中等麻辣</span>
+                                    <span class="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm">微甜</span>
+                                    <span class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">适中咸度</span>
+                                </div>
+                                
+                                <p id="dish-description" class="text-gray-700 mb-8">这是一道以鸡肉为主材的川菜，麻中带辣，微甜适中，咸鲜可口，是一道开胃下饭的佳肴。</p>
+                                
+                                <button id="generate-dish" class="bg-sichuan-red hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full transition-colors transform hover:scale-105 transition-transform">
+                                    生成我的川菜
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-center">
+                    <p class="text-gray-600 mb-6">希望这本关于四川美食的电子杂志能让你感受到川菜的独特魅力</p>
+                    <button id="restart-magazine" class="bg-sichuan-black hover:bg-gray-800 text-white font-bold py-3 px-8 rounded-full transition-colors">
+                        重新浏览
+                    </button>
+                </div>
+                
+                <div class="absolute top-8 left-8 cursor-pointer back-button" data-back="cooking">
+                    <i class="fa fa-arrow-left mr-2"></i>
+                    <span>上一页</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页导航控制 -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-10">
+            <button class="page-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-page="cover"></button>
+            <button class="page-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-page="toc"></button>
+            <button class="page-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-page="intro"></button>
+            <button class="page-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-page="flavors"></button>
+            <button class="page-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-page="dishes"></button>
+            <button class="page-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-page="street"></button>
+            <button class="page-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-page="cooking"></button>
+            <button class="page-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white transition-colors" data-page="interaction"></button>
+        </div>
+    </div>
+
+    <!-- 菜品详情模态框 -->
+    <div id="dish-modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto m-4">
+            <div class="p-6 border-b">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold text-sichuan-red" id="modal-title">麻婆豆腐制作过程</h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="p-6" id="modal-content">
+                <!-- 内容将通过JS动态填充 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 菜品详情数据
+        const dishDetails = {
+            mapo: {
+                title: "麻婆豆腐制作过程",
+                steps: [
+                    "1. 准备食材：嫩豆腐500克，牛肉末100克，郫县豆瓣酱30克，花椒10克，干辣椒5克，姜蒜末适量，葱花少许，料酒、生抽、白糖、淀粉适量。",
+                    "2. 豆腐切成2厘米见方的小块，放入沸水中焯水1分钟，捞出沥干水分备用。",
+                    "3. 热锅凉油，放入花椒、干辣椒炒出香味，捞出花椒辣椒备用。",
+                    "4. 锅中留底油，放入牛肉末煸炒至变色，加入姜蒜末、郫县豆瓣酱炒出红油。",
+                    "5. 加入适量清水或高汤，放入豆腐块，加入料酒、生抽、白糖调味，小火慢炖3-5分钟。",
+                    "6. 用水淀粉勾芡，使汤汁浓稠，均匀裹在豆腐上。",
+                    "7. 最后撒上之前炒香的花椒辣椒碎和葱花，淋上少许热油激出香味即可。"
+                ],
+                image: "https://picsum.photos/id/292/800/500"
+            },
+            gongbao: {
+                title: "宫保鸡丁制作过程",
+                steps: [
+                    "1. 准备食材：鸡胸肉300克，花生米50克，干辣椒10克，葱段、姜片、蒜片适量，黄瓜丁、胡萝卜丁各50克，料酒、生抽、白糖、醋、淀粉适量。",
+                    "2. 鸡胸肉切成小丁，用料酒、生抽、淀粉腌制15分钟。",
+                    "3. 花生米提前用油炸香，放凉备用。",
+                    "4. 调制碗汁：生抽、白糖、醋、淀粉、少许清水混合均匀。",
+                    "5. 热锅凉油，放入干辣椒炒出香味，加入葱姜蒜片爆香。",
+                    "6. 放入鸡丁快速煸炒至变色，加入黄瓜丁、胡萝卜丁翻炒均匀。",
+                    "7. 倒入调好的碗汁，快速翻炒至汤汁浓稠。",
+                    "8. 最后加入花生米翻炒均匀即可出锅。"
+                ],
+                image: "https://picsum.photos/id/488/800/500"
+            }
+        };
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 设置当前页
+            let currentPage = 'cover';
+            updatePageIndicator(currentPage);
+            
+            // 封面页点击进入目录
+            document.querySelector('[data-page="cover"]').addEventListener('click', function() {
+                navigateToPage('toc');
+            });
+            
+            // 目录项点击
+            document.querySelectorAll('.toc-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const target = this.getAttribute('data-target');
+                    navigateToPage(target);
+                });
+            });
+            
+            // 返回按钮
+            document.querySelectorAll('.back-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const backPage = this.getAttribute('data-back') || 'toc';
+                    navigateToPage(backPage);
+                });
+            });
+            
+            // 下一页按钮
+            document.querySelectorAll('.next-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    const nextPage = this.getAttribute('data-next');
+                    if (nextPage) {
+                        navigateToPage(nextPage);
+                    }
+                });
+            });
+            
+            // 页码导航
+            document.querySelectorAll('.page-dot').forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const page = this.getAttribute('data-page');
+                    navigateToPage(page);
+                });
+            });
+            
+            // 菜品详情按钮
+            document.querySelectorAll('.dish-detail-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const dish = this.getAttribute('data-dish');
+                    showDishDetail(dish);
+                });
+            });
+            
+            // 关闭模态框
+            document.getElementById('close-modal').addEventListener('click', function() {
+                document.getElementById('dish-modal').classList.add('hidden');
+            });
+            
+            // 口味滑块交互
+            const sliders = {
+                'spicy-slider': 'spicy-degree',
+                'hot-slider': 'hot-degree',
+                'sweet-slider': 'sweet-degree',
+                'salty-slider': 'salty-degree',
+                'sour-slider': 'sour-degree'
+            };
+            
+            Object.keys(sliders).forEach(sliderId => {
+                const slider = document.getElementById(sliderId);
+                const degreeId = sliders[sliderId];
+                
+                slider.addEventListener('input', function() {
+                    document.getElementById(degreeId).textContent = `${this.value}%`;
+                });
+            });
+            
+            // 生成菜品按钮
+            document.getElementById('generate-dish').addEventListener('click', generateDish);
+            
+            // 重新浏览按钮
+            document.getElementById('restart-magazine').addEventListener('click', function() {
+                navigateToPage('cover');
+            });
+            
+            // 页面导航函数
+            function navigateToPage(pageId) {
+                // 隐藏所有页面
+                document.querySelectorAll('.magazine-page').forEach(page => {
+                    page.style.transform = 'translateX(100%)';
+                    page.classList.remove('active');
+                });
+                
+                // 显示目标页面
+                const targetPage = document.querySelector(`[data-page="${pageId}"]`);
+                if (targetPage) {
+                    targetPage.style.transform = 'translateX(0)';
+                    targetPage.classList.add('active');
+                    currentPage = pageId;
+                    updatePageIndicator(pageId);
+                }
+            }
+            
+            // 更新页码指示器
+            function updatePageIndicator(pageId) {
+                document.querySelectorAll('.page-dot').forEach(dot => {
+                    if (dot.getAttribute('data-page') === pageId) {
+                        dot.classList.add('bg-white');
+                        dot.classList.remove('bg-white/50');
+                    } else {
+                        dot.classList.remove('bg-white');
+                        dot.classList.add('bg-white/50');
+                    }
+                });
+            }
+            
+            // 显示菜品详情
+            function showDishDetail(dishId) {
+                const dish = dishDetails[dishId];
+                if (!dish) return;
+                
+                const modalTitle = document.getElementById('modal-title');
+                const modalContent = document.getElementById('modal-content');
+                
+                modalTitle.textContent = dish.title;
+                
+                let contentHtml = `<div class="mb-6">
+                    <img src="${dish.image}" alt="${dish.title}" class="w-full h-auto rounded-lg shadow-md">
+                </div>
+                <h4 class="text-lg font-bold mb-4">制作步骤：</h4>
+                <ul class="space-y-3">`;
+                
+                dish.steps.forEach(step => {
+                    contentHtml += `<li class="flex items-start">
+                        <span class="bg-sichuan-red text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 flex-shrink-0 mt-0.5 text-sm">${step.charAt(0)}</span>
+                        <span>${step.substring(2)}</span>
+                    </li>`;
+                });
+                
+                contentHtml += `</ul>`;
+                modalContent.innerHTML = contentHtml;
+                
+                document.getElementById('dish-modal').classList.remove('hidden');
+            }
+            
+            // 生成菜品
+            function generateDish() {
+                // 获取选中的食材
+                const selectedIngredients = [];
+                document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                    selectedIngredients.push(checkbox.value);
+                });
+                
+                // 如果没有选择食材，默认选择一个
+                if (selectedIngredients.length === 0) {
+                    selectedIngredients.push('chicken');
+                }
+                
+                // 获取口味值
+                const spicy = parseInt(document.getElementById('spicy-slider').value);
+                const hot = parseInt(document.getElementById('hot-slider').value);
+                const sweet = parseInt(document.getElementById('sweet-slider').value);
+                const salty = parseInt(document.getElementById('salty-slider').value);
+                const sour = parseInt(document.getElementById('sour-slider').value);
+                
+                // 食材名称映射
+                const ingredientNames = {
+                    chicken: '鸡肉',
+                    beef: '牛肉',
+                    pork: '猪肉',
+                    tofu: '豆腐',
+                    vegetables: '蔬菜',
+                    seafood: '海鲜'
+                };
+                
+                // 生成菜品名称
+                let dishName = '';
+                if (spicy > 70) {
+                    dishName += '麻香';
+                } else if (spicy > 30) {
+                    dishName += '微麻';
+                }
+                
+                if (hot > 70) {
+                    dishName += '火辣';
+                } else if (hot > 30) {
+                    dishName += '香辣';
+                }
+                
+                if (sweet > 70) {
+                    dishName += '蜜汁';
+                } else if (sweet > 30 && dishName === '') {
+                    dishName += '甜香';
+                }
+                
+                // 随机选择一种主要食材
+                const mainIngredient = selectedIngredients[Math.floor(Math.random() * selectedIngredients.length)];
+                dishName += ingredientNames[mainIngredient];
+                
+                // 生成口味标签
+                const flavorTags = [];
+                if (spicy > 70) flavorTags.push('重麻');
+                else if (spicy > 30) flavorTags.push('中等麻度');
+                else flavorTags.push('微麻');
+                
+                if (hot > 70) flavorTags.push('特辣');
+                else if (hot > 30) flavorTags.push('中等辣度');
+                else flavorTags.push('微辣');
+                
+                if (sweet > 70) flavorTags.push('偏甜');
+                else if (sweet > 30) flavorTags.push('微甜');
+                
+                if (sour > 50) flavorTags.push('偏酸');
+                else if (sour > 20) flavorTags.push('微酸');
+                
+                // 生成菜品描述
+                let description = `这是一道以${ingredientNames[mainIngredient]}为主材的川菜，`;
+                
+                if (spicy > 50 && hot > 50) {
+                    description += '麻中带辣，';
+                } else if (spicy > 50) {
+                    description += '麻香浓郁，';
+                } else if (hot > 50) {
+                    description += '香辣可口，';
+                }
+                
+                if (sweet > 50) {
+                    description += '甜味突出，';
+                } else if (sweet > 30) {
+                    description += '略带甜味，';
+                }
+                
+                if (sour > 30) {
+                    description += '微酸开胃，';
+                }
+                
+                description += '咸鲜适中，是一道非常美味的家常菜。';
+                
+                // 更新结果显示
+                document.getElementById('dish-name').textContent = dishName;
+                document.getElementById('dish-description').textContent = description;
+                
+                // 更新口味标签
+                let tagsHtml = '';
+                flavorTags.forEach(tag => {
+                    tagsHtml += `<span class="px-3 py-1 bg-gray-100 text-gray-800 rounded-full text-sm mr-2 mb-2 inline-block">${tag}</span>`;
+                });
+                document.querySelector('#dish-result .flex.justify-center').innerHTML = tagsHtml;
+                
+                // 随机更换图片
+                const imageIds = [292, 488, 429, 365, 225, 431];
+                const randomImageId = imageIds[Math.floor(Math.random() * imageIds.length)];
+                document.querySelector('#dish-result img').src = `https://picsum.photos/id/${randomImageId}/400/300`;
+                document.querySelector('#dish-result img').alt = dishName;
+                
+                // 添加生成动画
+                const dishResult = document.getElementById('dish-result');
+                dishResult.classList.add('animate-pulse');
+                setTimeout(() => {
+                    dishResult.classList.remove('animate-pulse');
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
+    
